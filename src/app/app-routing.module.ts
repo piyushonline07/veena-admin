@@ -25,6 +25,7 @@ import { EcomProductsComponent } from './pages/ecom-products/ecom-products.compo
 import { EcomOrdersComponent } from './pages/ecom-orders/ecom-orders.component';
 import { ChannelApprovalsComponent } from './pages/channel-approvals/channel-approvals.component';
 import { SubscriptionsComponent } from './pages/subscriptions/subscriptions.component';
+import { CompetitionComponent } from './pages/competition/competition.component';
 
 const routes: Routes = [
   { path: '', component: DashboardComponent, canActivate: [AuthGuard] },
@@ -50,6 +51,7 @@ const routes: Routes = [
   { path: 'ecom-orders', component: EcomOrdersComponent, canActivate: [AuthGuard] },
   { path: 'channel-approvals', component: ChannelApprovalsComponent, canActivate: [AuthGuard] },
   { path: 'subscriptions', component: SubscriptionsComponent, canActivate: [AuthGuard] },
+  { path: 'competitions', component: CompetitionComponent, canActivate: [AuthGuard] },
   { path: '**', redirectTo: '' }
 ];
 

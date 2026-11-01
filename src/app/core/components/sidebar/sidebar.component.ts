@@ -103,6 +103,12 @@ export class SidebarComponent implements OnInit {
                 ]
             },
             {
+                label: 'Engagement',
+                items: [
+                    { label: 'Competitions', icon: 'pi pi-trophy', routerLink: ['/competitions'] }
+                ]
+            },
+            {
                 label: 'Developer',
                 items: [
                     { label: 'API Docs', icon: 'pi pi-code', routerLink: ['/developer'] }

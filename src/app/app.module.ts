@@ -73,6 +73,7 @@ import { EcomProductsComponent } from './pages/ecom-products/ecom-products.compo
 import { EcomOrdersComponent } from './pages/ecom-orders/ecom-orders.component';
 import { ChannelApprovalsComponent } from './pages/channel-approvals/channel-approvals.component';
 import { SubscriptionsComponent } from './pages/subscriptions/subscriptions.component';
+import { CompetitionComponent } from './pages/competition/competition.component';
 
 @NgModule({
   declarations: [
@@ -104,7 +105,8 @@ import { SubscriptionsComponent } from './pages/subscriptions/subscriptions.comp
     EcomProductsComponent,
     EcomOrdersComponent,
     ChannelApprovalsComponent,
-    SubscriptionsComponent
+    SubscriptionsComponent,
+    CompetitionComponent
   ],
   imports: [
     InputTextareaModule,
