@@ -88,6 +88,22 @@
                         </div>
                     </div>
 
+                    <!-- Keywords -->
+                    <div class="col-12 field">
+                        <label for="keywords">Keywords <span class="text-secondary">(Optional)</span></label>
+                        <input id="keywords" type="text" pInputText [(ngModel)]="keywords"
+                            placeholder="e.g., diwali songs, romantic, festive, bollywood"
+                            style="width: 100%">
+                        <small class="text-secondary mt-1 block">
+                            Comma-separated tags to help users discover this song (e.g., "diwali songs, romantic, festive")
+                        </small>
+                        <div *ngIf="keywords && keywords.trim()" class="flex flex-wrap gap-1 mt-2">
+                            <ng-container *ngFor="let kw of keywords.split(',')">
+                                <p-tag *ngIf="kw.trim()" [value]="kw.trim()" severity="info"></p-tag>
+                            </ng-container>
+                        </div>
+                    </div>
+
                     <!-- Sub-Artists (Featuring) -->
                     <div class="col-12 field">
                         <label for="subArtists">Featuring Artists (Optional)</label>

@@ -19,6 +19,7 @@ export interface BatchUpdateRequest {
     mediaType?: string;
     podcast?: boolean;
     karaoke?: boolean;
+    keywords?: string;
 }
 
 export interface UploadProgress {

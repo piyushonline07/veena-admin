@@ -75,6 +75,7 @@ export class BulkUploadComponent implements OnInit, OnDestroy {
     batchMediaType: any = null;
     batchPodcast: boolean | null = null;
     batchKaraoke: boolean | null = null;
+    batchKeywords: string = '';
     updating: boolean = false;
 
     // Publish
@@ -583,6 +584,9 @@ export class BulkUploadComponent implements OnInit, OnDestroy {
         if (this.batchKaraoke !== null) {
             request.karaoke = this.batchKaraoke;
         }
+        if (this.batchKeywords && this.batchKeywords.trim()) {
+            request.keywords = this.batchKeywords.trim();
+        }
 
         this.updating = true;
         this.mediaService.batchUpdateMedia(request).subscribe({
@@ -619,6 +623,7 @@ export class BulkUploadComponent implements OnInit, OnDestroy {
                 this.batchMediaType = null;
                 this.batchPodcast = null;
                 this.batchKaraoke = null;
+                this.batchKeywords = '';
                 this.updating = false;
             },
             error: () => {

@@ -368,6 +368,23 @@
                 </div>
             </div>
 
+            <!-- Keywords Section -->
+            <div class="form-section">
+                <h4 class="section-title"><i class="pi pi-tags"></i> Keywords</h4>
+                <div class="field mb-3">
+                    <label class="block font-bold mb-2">Keywords <span class="text-secondary font-normal">(Optional)</span></label>
+                    <input type="text" pInputText [(ngModel)]="selectedMedia.keywords"
+                        placeholder="e.g., diwali songs, romantic, festive, bollywood"
+                        class="w-full" />
+                    <small class="text-secondary">Comma-separated tags to help users discover this song</small>
+                    <div *ngIf="selectedMedia.keywords && selectedMedia.keywords.trim()" class="flex flex-wrap gap-1 mt-2">
+                        <ng-container *ngFor="let kw of selectedMedia.keywords.split(',')">
+                            <p-tag *ngIf="kw.trim()" [value]="kw.trim()" severity="info"></p-tag>
+                        </ng-container>
+                    </div>
+                </div>
+            </div>
+
             <!-- Media Files Section -->
             <div class="form-section">
                 <h4 class="section-title"><i class="pi pi-file"></i> Media Files</h4>

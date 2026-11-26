@@ -54,6 +54,9 @@ export class UploadMediaComponent implements OnInit {
     // Karaoke flag
     karaoke: boolean = false;
 
+    // Keywords for discovery
+    keywords: string = '';
+
     file: File | null = null;
     thumbnail: File | null = null;
     lyrics: File | null = null;
@@ -241,6 +244,11 @@ export class UploadMediaComponent implements OnInit {
             formData.append('karaoke', 'true');
         }
 
+        // Keywords
+        if (this.keywords && this.keywords.trim()) {
+            formData.append('keywords', this.keywords.trim());
+        }
+
         if (this.thumbnail) {
             formData.append('thumbnail', this.thumbnail);
         }
@@ -302,6 +310,7 @@ export class UploadMediaComponent implements OnInit {
         this.releaseDate = null;
         this.podcast = false;
         this.karaoke = false;
+        this.keywords = '';
         this.file = null;
         this.thumbnail = null;
         this.lyrics = null;

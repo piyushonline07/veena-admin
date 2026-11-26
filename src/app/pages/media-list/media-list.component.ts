@@ -316,7 +316,8 @@ export class MediaListComponent implements OnInit {
             producerId: media.producer?.id || null,
             releaseDate: media.releaseDate ? new Date(media.releaseDate) : null,
             podcast: media.podcast || false,
-            karaoke: media.karaoke || false
+            karaoke: media.karaoke || false,
+            keywords: media.keywords || ''
         };
         this.newThumbnailFile = null;
         this.newLyricsFile = null;
@@ -434,6 +435,11 @@ export class MediaListComponent implements OnInit {
                 formData.append('karaoke', this.selectedMedia.karaoke.toString());
             }
 
+            // Keywords
+            if (this.selectedMedia.keywords !== undefined) {
+                formData.append('keywords', this.selectedMedia.keywords || '');
+            }
+
             if (this.newThumbnailFile) {
                 formData.append('thumbnail', this.newThumbnailFile);
             }
@@ -459,7 +465,8 @@ export class MediaListComponent implements OnInit {
             const payload = {
                 title: this.selectedMedia.title,
                 description: this.selectedMedia.description,
-                visibility: this.selectedMedia.visibility
+                visibility: this.selectedMedia.visibility,
+                keywords: this.selectedMedia.keywords
             };
 
             this.mediaService.updateMedia(this.selectedMedia.id, payload).subscribe({
