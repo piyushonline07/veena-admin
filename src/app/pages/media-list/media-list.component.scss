@@ -71,6 +71,21 @@
             min-width: auto;
             justify-content: flex-end;
             align-self: flex-end;
+            gap: 0.5rem;
+            flex-direction: row;
+            flex-wrap: wrap;
+        }
+
+        .advanced-filter-row {
+            margin-top: 0.75rem;
+            padding-top: 0.75rem;
+            border-top: 1px dashed var(--surface-border, #dee2e6);
+            animation: slideDown 0.2s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-6px); }
+            to   { opacity: 1; transform: translateY(0); }
         }
 
         ::ng-deep .filter-dropdown {

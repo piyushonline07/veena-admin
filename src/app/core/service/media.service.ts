@@ -136,7 +136,15 @@ export class MediaService {
         return progressSubject.asObservable();
     }
 
-    getMediaList(page: number, size: number, query?: string, filters?: { mediaType?: string, artistId?: number, albumId?: number }): Observable<any> {
+    getMediaList(page: number, size: number, query?: string, filters?: {
+        mediaType?: string;
+        artistId?: number;
+        albumId?: number;
+        visibility?: string;
+        status?: string;
+        podcast?: boolean | null;
+        karaoke?: boolean | null;
+    }): Observable<any> {
         let url = `${this.apiUrl}?page=${page}&size=${size}`;
         if (query) {
             url += `&query=${encodeURIComponent(query)}`;
@@ -149,6 +157,18 @@ export class MediaService {
         }
         if (filters?.albumId) {
             url += `&albumId=${filters.albumId}`;
+        }
+        if (filters?.visibility) {
+            url += `&visibility=${encodeURIComponent(filters.visibility)}`;
+        }
+        if (filters?.status) {
+            url += `&status=${encodeURIComponent(filters.status)}`;
+        }
+        if (filters?.podcast !== null && filters?.podcast !== undefined) {
+            url += `&podcast=${filters.podcast}`;
+        }
+        if (filters?.karaoke !== null && filters?.karaoke !== undefined) {
+            url += `&karaoke=${filters.karaoke}`;
         }
         return this.http.get(url);
     }

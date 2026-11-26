@@ -25,6 +25,7 @@
 
     <!-- Filter Bar -->
     <div class="filter-bar mb-3">
+        <!-- Row 1: Basic filters (always visible) -->
         <div class="filter-row">
             <div class="filter-item">
                 <label class="filter-label">Type</label>
@@ -53,14 +54,63 @@
                 </p-dropdown>
             </div>
             <div class="filter-item filter-actions">
-                <button pButton label="Clear Filters" icon="pi pi-filter-slash"
+                <button pButton
+                    [label]="showAdvancedFilters ? 'Hide Advanced' : 'Advanced Filters'"
+                    [icon]="showAdvancedFilters ? 'pi pi-angle-up' : 'pi pi-sliders-h'"
+                    class="p-button-outlined p-button-sm p-button-info"
+                    (click)="showAdvancedFilters = !showAdvancedFilters">
+                    <span *ngIf="activeFilterCount > 0 && !showAdvancedFilters"
+                        class="ml-1 inline-flex align-items-center justify-content-center bg-red-500 text-white border-circle"
+                        style="width:1.1rem;height:1.1rem;font-size:0.65rem;font-weight:700;">
+                        {{activeFilterCount}}
+                    </span>
+                </button>
+                <button pButton label="Clear All" icon="pi pi-filter-slash"
                     class="p-button-outlined p-button-sm p-button-secondary"
                     (click)="clearFilters()"
-                    [disabled]="!selectedMediaType && !selectedArtistId && !selectedAlbumId && !searchQuery">
+                    [disabled]="!hasActiveFilters">
                 </button>
             </div>
         </div>
-        <div class="active-filters" *ngIf="selectedMediaType || selectedArtistId || selectedAlbumId">
+
+        <!-- Row 2: Advanced filters (collapsible) -->
+        <div class="filter-row advanced-filter-row" *ngIf="showAdvancedFilters">
+            <div class="filter-item">
+                <label class="filter-label"><i class="pi pi-eye mr-1"></i>Visibility</label>
+                <p-dropdown [options]="visibilityFilterOptions" [(ngModel)]="selectedVisibility"
+                    optionLabel="label" optionValue="value" placeholder="All Visibility"
+                    [showClear]="true" (onChange)="onFilterChange()"
+                    styleClass="filter-dropdown">
+                </p-dropdown>
+            </div>
+            <div class="filter-item">
+                <label class="filter-label"><i class="pi pi-check-circle mr-1"></i>Status</label>
+                <p-dropdown [options]="statusFilterOptions" [(ngModel)]="selectedStatus"
+                    optionLabel="label" optionValue="value" placeholder="All Statuses"
+                    [showClear]="true" (onChange)="onFilterChange()"
+                    styleClass="filter-dropdown">
+                </p-dropdown>
+            </div>
+            <div class="filter-item">
+                <label class="filter-label"><i class="pi pi-microphone mr-1"></i>Podcast</label>
+                <p-dropdown [options]="podcastFilterOptions" [(ngModel)]="selectedPodcast"
+                    optionLabel="label" optionValue="value" placeholder="All"
+                    [showClear]="true" (onChange)="onFilterChange()"
+                    styleClass="filter-dropdown">
+                </p-dropdown>
+            </div>
+            <div class="filter-item">
+                <label class="filter-label"><i class="pi pi-music mr-1"></i>Karaoke</label>
+                <p-dropdown [options]="karaokeFilterOptions" [(ngModel)]="selectedKaraoke"
+                    optionLabel="label" optionValue="value" placeholder="All"
+                    [showClear]="true" (onChange)="onFilterChange()"
+                    styleClass="filter-dropdown">
+                </p-dropdown>
+            </div>
+        </div>
+
+        <!-- Active filter chips -->
+        <div class="active-filters" *ngIf="hasActiveFilters">
             <span class="active-filter-label"><i class="pi pi-filter"></i> Active filters:</span>
             <p-tag *ngIf="selectedMediaType" [value]="selectedMediaType" severity="info"
                 styleClass="filter-tag" [icon]="'pi pi-times'" (click)="selectedMediaType = null; onFilterChange()">
@@ -72,6 +122,24 @@
             <p-tag *ngIf="selectedAlbumId" severity="warning" styleClass="filter-tag"
                 (click)="selectedAlbumId = null; onFilterChange()">
                 <span>Album <i class="pi pi-times ml-1" style="font-size: 0.7rem;"></i></span>
+            </p-tag>
+            <p-tag *ngIf="selectedVisibility" [value]="selectedVisibility"
+                [severity]="selectedVisibility === 'PUBLIC' ? 'success' : 'danger'"
+                styleClass="filter-tag" (click)="selectedVisibility = null; onFilterChange()">
+            </p-tag>
+            <p-tag *ngIf="selectedStatus" [value]="selectedStatus"
+                [severity]="selectedStatus === 'READY' ? 'success' : 'warning'"
+                styleClass="filter-tag" (click)="selectedStatus = null; onFilterChange()">
+            </p-tag>
+            <p-tag *ngIf="selectedPodcast !== null"
+                [value]="selectedPodcast ? 'Podcast' : 'No Podcast'"
+                severity="info" styleClass="filter-tag"
+                (click)="selectedPodcast = null; onFilterChange()">
+            </p-tag>
+            <p-tag *ngIf="selectedKaraoke !== null"
+                [value]="selectedKaraoke ? 'Karaoke' : 'No Karaoke'"
+                severity="info" styleClass="filter-tag"
+                (click)="selectedKaraoke = null; onFilterChange()">
             </p-tag>
         </div>
     </div>

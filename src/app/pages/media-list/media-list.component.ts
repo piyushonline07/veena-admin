@@ -26,10 +26,43 @@ export class MediaListComponent implements OnInit {
     selectedMediaType: string | null = null;
     selectedArtistId: number | null = null;
     selectedAlbumId: number | null = null;
+    selectedVisibility: string | null = null;
+    selectedStatus: string | null = null;
+    selectedPodcast: boolean | null = null;
+    selectedKaraoke: boolean | null = null;
+    showAdvancedFilters: boolean = false;
+
     mediaTypeOptions: any[] = [
         { label: 'All Types', value: null },
         { label: 'Audio', value: 'AUDIO' },
         { label: 'Video', value: 'VIDEO' }
+    ];
+
+    visibilityFilterOptions: any[] = [
+        { label: 'All Visibility', value: null },
+        { label: 'Public', value: 'PUBLIC' },
+        { label: 'Private', value: 'PRIVATE' },
+        { label: 'Unlisted', value: 'UNLISTED' }
+    ];
+
+    statusFilterOptions: any[] = [
+        { label: 'All Statuses', value: null },
+        { label: 'Ready', value: 'READY' },
+        { label: 'Processing', value: 'PROCESSING' },
+        { label: 'Uploading', value: 'UPLOADING' },
+        { label: 'Failed', value: 'FAILED' }
+    ];
+
+    podcastFilterOptions: any[] = [
+        { label: 'All', value: null },
+        { label: 'Podcasts only', value: true },
+        { label: 'Non-podcasts', value: false }
+    ];
+
+    karaokeFilterOptions: any[] = [
+        { label: 'All', value: null },
+        { label: 'Karaoke only', value: true },
+        { label: 'Non-karaoke', value: false }
     ];
 
     mediaDialog: boolean = false;
@@ -268,6 +301,18 @@ export class MediaListComponent implements OnInit {
         if (this.selectedAlbumId) {
             filters.albumId = this.selectedAlbumId;
         }
+        if (this.selectedVisibility) {
+            filters.visibility = this.selectedVisibility;
+        }
+        if (this.selectedStatus) {
+            filters.status = this.selectedStatus;
+        }
+        if (this.selectedPodcast !== null) {
+            filters.podcast = this.selectedPodcast;
+        }
+        if (this.selectedKaraoke !== null) {
+            filters.karaoke = this.selectedKaraoke;
+        }
         this.mediaService.getMediaList(page, size, this.searchQuery, filters).subscribe({
             next: (data) => {
                 this.mediaList = data.content;
@@ -301,8 +346,31 @@ export class MediaListComponent implements OnInit {
         this.selectedMediaType = null;
         this.selectedArtistId = null;
         this.selectedAlbumId = null;
+        this.selectedVisibility = null;
+        this.selectedStatus = null;
+        this.selectedPodcast = null;
+        this.selectedKaraoke = null;
         this.first = 0;
         this.loadMedia(0, this.rows);
+    }
+
+    get hasActiveFilters(): boolean {
+        return !!(this.searchQuery || this.selectedMediaType || this.selectedArtistId ||
+            this.selectedAlbumId || this.selectedVisibility || this.selectedStatus ||
+            this.selectedPodcast !== null || this.selectedKaraoke !== null);
+    }
+
+    get activeFilterCount(): number {
+        let count = 0;
+        if (this.searchQuery) count++;
+        if (this.selectedMediaType) count++;
+        if (this.selectedArtistId) count++;
+        if (this.selectedAlbumId) count++;
+        if (this.selectedVisibility) count++;
+        if (this.selectedStatus) count++;
+        if (this.selectedPodcast !== null) count++;
+        if (this.selectedKaraoke !== null) count++;
+        return count;
     }
 
     editMedia(media: any) {
